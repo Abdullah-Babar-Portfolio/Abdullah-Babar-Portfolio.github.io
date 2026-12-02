@@ -225,6 +225,12 @@
   .tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); pointer-events: none; }
   .tile .play { position: absolute; z-index: 2; left: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); transition: background .25s; }
   .tile:hover .play { background: var(--red); }
+  /* Branding / packaging variants */
+  .tiles.one { grid-template-columns: 1fr; }
+  .tiles.two { grid-template-columns: repeat(2, 1fr); }
+  .tiles.one .tile, .tiles.two .tile { aspect-ratio: 16 / 9; }
+  .logo-card { width: min(100%, 300px); aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #eee; margin-bottom: 22px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px -18px rgba(232,35,63,.45); }
+  .logo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* ---------- Contact ---------- */
   .contact { position: relative; overflow: hidden; isolation: isolate;
@@ -282,6 +288,8 @@
     .cover .photo { height: 88%; }
     .tiles { gap: 8px; } .tile { border-radius: 10px; }
     .nav a { padding: 8px 10px; font-size: 12px; }
+    .nav { max-width: calc(100vw - 16px); }
+    .nav a { padding: 8px 7px; font-size: 11.5px; }
     .lightbox { padding: 60px 12px; } .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; }
     .divider .stick { right: 6%; bottom: 10%; }
   }
@@ -302,6 +310,7 @@
     <a href="#top">Home</a>
     <a href="#who">About</a>
     <a href="#motion">Videos</a>
+    <a href="#branding">Branding</a>
     <a href="#social">Design</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -376,6 +385,16 @@
   </section>
   <div id="videoProjects"></div>
 
+  <!-- 5b. Branding divider + brand identity projects -->
+  <section class="divider" id="branding">
+    <svg class="burst b1" aria-hidden="true"><use href="#burst"/></svg>
+    <svg class="burst b2" aria-hidden="true"><use href="#spark"/></svg>
+    <p class="word">Branding</p>
+    <p class="stick">Building brand identities<br><u>that stick.</u></p>
+    <svg class="scribble" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 40c20-30 40 20 62-6s30-14 44-2"/><path d="M98 22l12 10-14 6"/></svg>
+  </section>
+  <div id="brandProjects"></div>
+
   <!-- 6. Social media divider + design projects -->
   <section class="divider" id="social">
     <svg class="burst b1" aria-hidden="true"><use href="#burst"/></svg>
@@ -385,6 +404,16 @@
     <svg class="scribble" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 40c20-30 40 20 62-6s30-14 44-2"/><path d="M98 22l12 10-14 6"/></svg>
   </section>
   <div id="designProjects"></div>
+
+  <!-- 6b. Packaging divider + packaging projects -->
+  <section class="divider" id="packaging">
+    <svg class="burst b1" aria-hidden="true"><use href="#burst"/></svg>
+    <svg class="burst b2" aria-hidden="true"><use href="#spark"/></svg>
+    <p class="word">Packaging</p>
+    <p class="stick">Selected<br><u>packaging projects.</u></p>
+    <svg class="scribble" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 40c20-30 40 20 62-6s30-14 44-2"/><path d="M98 22l12 10-14 6"/></svg>
+  </section>
+  <div id="packagingProjects"></div>
 
   <!-- 7. Contact -->
   <section class="slide contact" id="contact">
@@ -476,18 +505,19 @@ addEventListener('contextmenu', e => { if (e.target.closest(MEDIA)) e.preventDef
 addEventListener('dragstart', e => { if (e.target.closest('img, video')) e.preventDefault(); });
 
 /* ============ Project blocks ============ */
-function projectBlock({ label, title, desc, num, tiles, total, onOpen, flip }) {
+function projectBlock({ label, title, desc, num, tiles, total, onOpen, flip, logo, layout }) {
   const sec = document.createElement('section');
   sec.className = 'project' + (flip ? ' flip' : '');
   sec.innerHTML = `
     <div class="wrap project-grid">
       <div class="p-info reveal">
+        ${logo ? `<div class="logo-card"><img src="${logo}" alt="${title} logo" loading="lazy"></div>` : ''}
         <span class="label">${label}</span>
         <h3>${title}</h3>
         <p>${desc}</p>
         <div class="num"><span>${num}</span>${total > tiles.length ? `<button class="view-all">View all ${total} ${viewIcon.replace('#fff','currentColor')}</button>` : ''}</div>
       </div>
-      <div class="tiles reveal">${tiles.map((t, i) => `
+      <div class="tiles${layout ? ' ' + layout : ''} reveal">${tiles.map((t, i) => `
         <button class="tile" data-i="${i}" aria-label="Open ${t.title}">
           <img src="${t.thumb}" alt="" loading="lazy">
           ${t.prev ? `<video muted loop playsinline preload="none" data-src="${t.prev}"></video>` : ''}
@@ -527,6 +557,38 @@ const dWrap = document.getElementById('designProjects');
     onOpen: i => showLightbox(list, i),
   }));
 });
+
+const BRANDS = [
+  ["curvin", "Curvin", "CURVIN is a Pilates studio where strength finds its flow and every curve tells a story of movement. Its identity blends graceful, fluid lines with a fresh, modern aesthetic that celebrates balance, confidence and the beauty of movement."],
+  ["octopus", "Octopus", "Born from the ocean, OCTOPUS is a modern salt brand that brings the spirit of the sea into every detail. Organic forms and coastal influences, inspired by the octopus's fluid movement, give it a bold presence rooted in quality and trust."],
+  ["tfg", "TFG", "TFG embodies timeless elegance through the power of simplicity. Refined typography and a sophisticated monochrome palette give it a minimalist identity of understated luxury, confidence and lasting sophistication."],
+  ["eats-beats", "Eats and Beats", "A bold, Pop Art-inspired brand built to connect with Gen Z's vibrant energy. Inspired by music beats, the identity reflects rhythm, creativity and self-expression, bringing food and music together for fun, memorable experiences."],
+  ["looj", "Looj", "A bold, Pop Art-inspired logo for a content creation agency, bringing creativity to life through vibrant colours and playful typography. Smooth, flowing lines reflect energy, movement and a youthful spirit."],
+  ["derman", "Derman", "DERMAN is a premium real estate brand inspired by new beginnings. Its key-inspired “D” logo and elegant blue-and-gold palette symbolise opportunity, transformation, luxury and trust."],
+  ["cloudi-sky", "Cloudi Sky", "Cloudi Sky simplifies cloud migration, helping businesses scale, optimise and secure their operations with ease. The brand reflects reliability, efficiency and future-focused technology: a trusted partner in digital transformation."],
+  ["waggon", "Waggon", "Waggon is a modern, forward-thinking brand built on trust, reliability and efficiency. Calming blue tones with vibrant orange accents reflect professionalism, innovation and an approachable spirit."],
+  ["erraza", "Erraza", "ERRAZA is a contemporary fashion brand that celebrates individuality through effortless elegance. Flowing typography, distinctive patterns and a warm, sophisticated palette reflect its belief that true beauty lies in simplicity."],
+];
+const bWrap = document.getElementById('brandProjects');
+const brandList = BRANDS.map(([s, name]) => ({ img: `assets/brand/${s}-full.jpg`, title: name, sub: 'Brand Identity' }));
+BRANDS.forEach(([s, name, desc], i) => {
+  bWrap.appendChild(projectBlock({
+    label: 'Brand Identity Project', title: name, desc, num: `Brand ${String(i + 1).padStart(2, '0')}`, flip: i % 2 === 1,
+    total: 1, layout: 'one', logo: `assets/brand/${s}-logo.jpg`,
+    tiles: [{ thumb: `assets/brand/${s}.jpg`, title: name }],
+    onOpen: () => showLightbox(brandList, i),
+  }));
+});
+
+const PACKAGING = [["31", "Growin: Produce Boxes"], ["32", "Greenery: Tomato & Carrot Patterns"], ["33", "Greenery: Grape & Banana Patterns"], ["34", "Growin: In the Garden"]];
+const packList = PACKAGING.map(([f, title]) => ({ img: `assets/packaging/${f}-full.jpg`, title, sub: 'Packaging Design' }));
+document.getElementById('packagingProjects').appendChild(projectBlock({
+  label: 'Packaging Project', title: 'Growin & Greenery',
+  desc: 'Fresh-produce box packaging with a hand-drawn pattern for every crop. Tomatoes, carrots, grapes and bananas each get their own colour and illustration, so every box is easy to spot from farm to shelf.',
+  num: 'Project 01', total: packList.length, layout: 'two',
+  tiles: PACKAGING.map(([f, title]) => ({ thumb: `assets/packaging/${f}.jpg`, title })),
+  onOpen: i => showLightbox(packList, i),
+}));
 
 /* ============ Brands, nav, misc ============ */
 document.getElementById('brandGrid').innerHTML = CLIENTS.map(c => `<div class="brand-tile reveal">${c}</div>`).join('');
