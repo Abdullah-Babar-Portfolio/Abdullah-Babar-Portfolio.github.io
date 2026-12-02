@@ -29,6 +29,7 @@
   a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   img { display: block; }
+  img, video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 
   /* ---------- Nav ---------- */
@@ -452,7 +453,7 @@ function showLightbox(list, index) {
   lbList = list; lbIndex = index;
   const it = list[index];
   lbMedia.innerHTML = (it.img ? `<img src="${it.img}" alt="${it.title}">`
-    : `<video src="${it.video}" poster="${it.poster}" controls autoplay playsinline></video>`)
+    : `<video src="${it.video}" poster="${it.poster}" controls autoplay playsinline controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video>`)
     + `<div class="lb-caption"><strong>${it.title}</strong><small>${it.sub}</small></div>`;
   lb.classList.add('open'); document.body.style.overflow = 'hidden';
 }
@@ -466,6 +467,13 @@ addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1);
 });
+
+/* ============ Download deterrents ============
+   Hides the easy routes (right-click "Save video as…", the player's download button, drag-to-desktop,
+   picture-in-picture). It cannot stop someone using browser dev tools or screen recording. */
+const MEDIA = 'video, img, .tile, .lightbox, .who-photo, .contact-photo, .cover';
+addEventListener('contextmenu', e => { if (e.target.closest(MEDIA)) e.preventDefault(); });
+addEventListener('dragstart', e => { if (e.target.closest('img, video')) e.preventDefault(); });
 
 /* ============ Project blocks ============ */
 function projectBlock({ label, title, desc, num, tiles, total, onOpen, flip }) {
