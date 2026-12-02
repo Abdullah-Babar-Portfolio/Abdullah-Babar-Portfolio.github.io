@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Babar Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --bg-2: #0c0c0e;
+    --panel: #111114;
+    --line: rgba(255,255,255,.1);
+    --red: #e8233f;
+    --red-soft: #ff4d5e;
+    --red-deep: #7a0f1e;
+    --cream: #f4ede2;
+    --text: #fff;
+    --muted: #8f8f95;
+    --wrap: 1320px;
+    --gutter: clamp(16px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font-family: "Poppins", system-ui, sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img { display: block; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; top: 16px; left: 50%; transform: translate(-50%, -150%);
+    z-index: 50; display: flex; align-items: center; gap: 4px; padding: 6px;
+    background: rgba(18,18,20,.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 999px;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .nav.show { transform: translate(-50%, 0); }
+  .nav a { position: relative; z-index: 1; text-decoration: none; font-size: 13px; padding: 9px 15px; border-radius: 999px; color: #cfcfcf; white-space: nowrap; transition: color .3s, background .2s; }
+  .nav a:hover { color: #fff; background: rgba(255,255,255,.07); }
+  .nav a.active { color: #fff; font-weight: 600; background: none; }
+  /* The red pill sits behind the links and slides to the section in view */
+  .nav-pill {
+    position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: 0;
+    border-radius: 999px; background: var(--red); box-shadow: 0 6px 18px -6px rgba(232,35,63,.7);
+    transition: left .45s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1), opacity .3s;
+  }
+
+  /* ---------- 1. Cover ---------- */
+  .cover {
+    position: relative; height: 100vh; min-height: 560px; max-height: 1100px;
+    overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(ellipse 45% 55% at 50% 62%, rgba(232,35,63,.38), transparent 70%),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 56px 56px,
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 56px 56px,
+      var(--bg);
+  }
+  /* The title is drawn twice: solid behind the photo, outline in front, so letters crossing the body read as outlines */
+  .cover .t {
+    position: absolute; left: 0; right: 0; top: 54%;
+    font-family: "Poppins", sans-serif; font-weight: 900; letter-spacing: -.02em;
+    font-size: 16.5vw; line-height: 1; margin-top: -.5em;
+    text-align: center; white-space: nowrap; pointer-events: none;
+  }
+  .cover .t-back { z-index: 1; color: var(--red); text-shadow: 0 0 60px rgba(232,35,63,.45); }
+  .cover .t-front { z-index: 3; color: transparent; -webkit-text-stroke: 2px var(--red-soft); }
+  /* Neon-sign flicker: both layers share one timeline so the solid letters and the outlines blink together */
+  .cover .t-back  { animation: neon-fill 6s linear infinite; }
+  .cover .t-front { animation: neon-line 6s linear infinite; }
+  /* Soft version: shallow dips, eased in/out, one gentle double-blink per 7s loop */
+  .cover .t-back, .cover .t-front { animation-duration: 7s; animation-timing-function: ease-in-out; }
+  @keyframes neon-fill {
+    0%, 8%, 13%, 100% { opacity: 1;   text-shadow: 0 0 16px rgba(255,77,94,.45), 0 0 55px rgba(232,35,63,.45), 0 0 110px rgba(232,35,63,.25); }
+    9.5%, 11.5%       { opacity: .82; text-shadow: 0 0 8px rgba(255,77,94,.2), 0 0 30px rgba(232,35,63,.2); }
+    10.5%             { opacity: .95; }
+    55%               { text-shadow: 0 0 20px rgba(255,77,94,.55), 0 0 70px rgba(232,35,63,.55), 0 0 130px rgba(232,35,63,.32); }
+  }
+  @keyframes neon-line {
+    0%, 8%, 13%, 100% { opacity: 1;   filter: drop-shadow(0 0 5px rgba(255,77,94,.6)); }
+    9.5%, 11.5%       { opacity: .7;  filter: drop-shadow(0 0 2px rgba(255,77,94,.3)); }
+    10.5%             { opacity: .92; }
+  }
+  .cover .photo {
+    position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%);
+    height: 94%; width: auto; max-width: none;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,.6));
+  }
+  .cover .meta { position: absolute; z-index: 4; font-weight: 500; font-size: clamp(13px, 1.45vw, 22px); }
+  .cover .year  { left: 5.5vw;  top: calc(54% - 8.25vw - 2.6em); }
+  .cover .tag   { right: 5.5vw; top: calc(54% - 8.25vw - 2.6em); font-family: "Caveat", cursive; font-size: clamp(18px, 2.1vw, 32px); color: var(--red-soft); }
+  .cover .name  { left: 5.5vw;  top: calc(54% + 8.25vw + .7em); font-family: "Caveat", cursive; font-size: clamp(18px, 2.1vw, 32px); color: var(--red-soft); }
+  .cover .role  { right: 5.5vw; top: calc(54% + 8.25vw + .8em); }
+  .cover .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: 5; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+
+  /* ---------- Shared slide look ---------- */
+  .slide { position: relative; padding: clamp(80px, 11vw, 140px) 0; overflow-x: clip; }
+  .kicker { font-family: "Caveat", cursive; font-size: clamp(20px, 2vw, 28px); color: var(--red-soft); }
+  .big { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; color: var(--red); }
+
+  /* ---------- 2. Who ---------- */
+  .who-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .who-photo { position: relative; max-width: 460px; justify-self: center; width: 100%; }
+  .who-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 26px; transform: rotate(-3deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+  .who-photo .ring { position: absolute; left: -9%; top: 6%; width: 118%; height: 30%; pointer-events: none; }
+  .who-photo .spark { position: absolute; width: 46px; height: 46px; color: var(--red); }
+  .who-photo .s1 { left: -14px; top: 18%; } .who-photo .s2 { right: -10px; bottom: 14%; width: 34px; height: 34px; }
+  .who h2.hey { font-family: "Poppins", sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); color: var(--red); margin-bottom: 18px; }
+  .who p { color: #cfcfd4; font-weight: 300; font-size: clamp(14.5px, 1.2vw, 17px); line-height: 1.75; max-width: 560px; }
+  .who p + p { margin-top: 16px; }
+  .who p.big { font-size: clamp(44px, 6.5vw, 96px); margin-top: 34px; color: var(--red); line-height: 1; font-weight: 400; max-width: none; }
+
+  /* ---------- 3. Brands ---------- */
+  .brands-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 38px; }
+  .brands-head .big { font-size: clamp(40px, 6vw, 88px); }
+  .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .brand-tile {
+    aspect-ratio: 16 / 10; border-radius: 22px; display: grid; place-items: center; text-align: center; padding: 14px;
+    background: var(--panel); border: 2px solid var(--red);
+    font-family: "Anton", sans-serif; font-size: clamp(20px, 2vw, 28px); letter-spacing: .02em; text-transform: uppercase;
+    transition: background .3s, transform .3s;
+  }
+  .brand-tile:hover { background: var(--red); transform: translateY(-4px) rotate(-1.5deg); }
+  .count-note { color: var(--muted); font-size: 14px; }
+
+  /* ---------- 4. Skills ---------- */
+  .skills-wrap { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .sticker-title {
+    display: inline-block; font-family: "Poppins", sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase;
+    font-size: clamp(30px, 3.6vw, 52px); padding: .15em .7em; border-radius: 999px;
+    background: var(--red); color: #fff; transform: rotate(-4deg); box-shadow: 0 0 0 4px #fff;
+  }
+  .tools { display: flex; flex-wrap: wrap; gap: 14px; }
+  .tool { display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 16px; background: #fff; color: #111; font-weight: 600; font-size: 15px; }
+  .tool b { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: #160407; color: var(--red-soft); font-size: 17px; border: 2px solid var(--red); }
+  .tool.alt { background: var(--red); color: #fff; }
+  .tool.alt b { background: #fff; color: var(--red); border-color: #fff; }
+
+  /* ---------- Section dividers (plastic-wrap title cards) ---------- */
+  .divider {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: clamp(360px, 52vw, 640px); display: grid; place-items: center;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 40%, rgba(232,35,63,.35), transparent 70%),
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 48px 48px,
+      #0a0506;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .divider::after { /* plastic sheen */
+    content: ""; position: absolute; inset: -20%; z-index: 3; pointer-events: none; mix-blend-mode: screen;
+    background:
+      linear-gradient(115deg, transparent 30%, rgba(255,255,255,.13) 36%, transparent 41%),
+      linear-gradient(115deg, transparent 52%, rgba(255,255,255,.08) 55%, transparent 60%),
+      linear-gradient(62deg, transparent 62%, rgba(255,255,255,.07) 66%, transparent 70%),
+      linear-gradient(160deg, transparent 15%, rgba(255,255,255,.06) 20%, transparent 26%);
+    filter: url(#crinkle);
+  }
+  .divider .word {
+    position: relative; z-index: 2;
+    font-family: "Anton", Impact, sans-serif; text-transform: uppercase; line-height: .9;
+    font-size: clamp(78px, 17vw, 260px); color: var(--cream);
+    transform: skewX(-9deg) rotate(-4deg);
+    text-shadow: 1px 1px 0 var(--red-deep), 2px 2px 0 var(--red-deep), 3px 3px 0 var(--red-deep), 4px 4px 0 var(--red-deep), 5px 5px 0 var(--red-deep), 6px 6px 0 var(--red-deep), 7px 7px 0 var(--red-deep), 8px 8px 0 var(--red-deep), 14px 18px 40px rgba(0,0,0,.6);
+  }
+  .divider .stick {
+    position: absolute; z-index: 4; right: 12%; bottom: 16%;
+    padding: 14px 26px; background: var(--cream); color: #140508; border-radius: 6px;
+    font-family: "Poppins", sans-serif; font-weight: 800; font-style: italic; font-size: clamp(14px, 1.8vw, 26px); line-height: 1.15;
+    transform: rotate(-5deg); box-shadow: 0 14px 30px -8px rgba(0,0,0,.6);
+    clip-path: polygon(0 4%, 6% 0, 14% 3%, 26% 0, 40% 2%, 55% 0, 70% 3%, 84% 0, 100% 3%, 98% 50%, 100% 97%, 86% 100%, 70% 97%, 52% 100%, 36% 97%, 20% 100%, 6% 97%, 0 100%, 2% 50%);
+  }
+  .divider .stick u { text-decoration: none; background: linear-gradient(transparent 62%, rgba(232,35,63,.55) 62%); }
+  /* SVGs need an explicit square size, otherwise the browser gives them a 150px-tall box that crops the star as it spins */
+  .divider .burst { position: absolute; z-index: 1; width: clamp(80px, 12vw, 170px); height: clamp(80px, 12vw, 170px); color: var(--red); overflow: visible; }
+  .divider .b1 { left: 9%; top: 14%; }
+  .divider .b2 { right: 7%; top: 10%; width: clamp(40px, 5vw, 70px); height: clamp(40px, 5vw, 70px); color: var(--cream); }
+  .who-photo .spark, .contact .kicker svg { overflow: visible; }
+  .divider .scribble { position: absolute; z-index: 4; left: 14%; bottom: 14%; width: clamp(80px, 10vw, 150px); color: var(--cream); }
+
+  /* Star animations: the red burst spins and pulses, the cream sparkles twinkle */
+  .divider .b1 { animation: spin-pulse 9s linear infinite; transform-origin: center; }
+  .divider .b2, .who-photo .spark, .contact .kicker svg { animation: twinkle 2.4s ease-in-out infinite; transform-origin: center; }
+  .who-photo .s2 { animation-delay: -1.2s; }
+  .divider .scribble path { stroke-dasharray: 160; animation: draw 3.2s ease-in-out infinite; }
+  .divider .stick { animation: bob 4s ease-in-out infinite; }
+  @keyframes spin-pulse {
+    0%   { transform: rotate(0deg)   scale(1); }
+    25%  { transform: rotate(90deg)  scale(1.12); }
+    50%  { transform: rotate(180deg) scale(1); }
+    75%  { transform: rotate(270deg) scale(1.12); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    40%      { transform: scale(.45) rotate(45deg); opacity: .35; }
+    55%      { transform: scale(1.2) rotate(90deg); opacity: 1; }
+  }
+  @keyframes draw { 0% { stroke-dashoffset: 160; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -160; } }
+  @keyframes bob { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-8px); } }
+
+  /* ---------- Project blocks (logo + text left, 3x2 grid right) ---------- */
+  .project { padding: clamp(60px, 8vw, 110px) 0; border-bottom: 1px solid var(--line); }
+  .project-grid { display: grid; grid-template-columns: minmax(240px, .8fr) 2fr; gap: clamp(28px, 5vw, 70px); align-items: center; }
+  .project.flip .project-grid { grid-template-columns: 2fr minmax(240px, .8fr); }
+  .project.flip .p-info { order: 2; }
+  .p-info .label { font-family: "Caveat", cursive; color: var(--red-soft); font-size: 22px; }
+  .p-info h3 { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 4.6vw, 70px); line-height: 1; margin: 8px 0 18px; }
+  .p-info p { color: #c9c9ce; font-weight: 300; font-size: 15px; line-height: 1.75; }
+  .p-info .num { margin-top: 26px; display: flex; align-items: center; gap: 16px; }
+  .p-info .num span { font-weight: 600; color: var(--red); font-size: 18px; }
+  .view-all { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); font-size: 13.5px; transition: background .25s, border-color .25s; }
+  .view-all:hover { background: var(--red); border-color: var(--red); }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tile { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #151517; isolation: isolate; }
+  .tile img, .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+  .tile video { opacity: 0; }
+  .tile.playing video { opacity: 1; }
+  .tile:hover img, .tile:hover video { transform: scale(1.05); }
+  .tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); pointer-events: none; }
+  .tile .play { position: absolute; z-index: 2; left: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); transition: background .25s; }
+  .tile:hover .play { background: var(--red); }
+
+  /* ---------- Contact ---------- */
+  .contact { position: relative; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(ellipse 50% 60% at 75% 55%, rgba(232,35,63,.35), transparent 70%),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 56px 56px,
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 56px 56px, var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: end; }
+  .contact .kicker { font-size: clamp(24px, 2.6vw, 38px); display: inline-flex; gap: 10px; align-items: center; }
+  .contact h2 { font-family: "Poppins", sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: .98; font-size: clamp(42px, 6.4vw, 100px); margin-top: 14px; letter-spacing: -.01em; }
+  .contact h2 .pill { display: inline-block; margin-top: 12px; padding: .02em .45em .08em; background: var(--red); border-radius: 999px; transform: rotate(-4deg); box-shadow: 0 0 0 5px #fff; }
+  .contact-photo { position: relative; justify-self: center; width: min(100%, 420px); }
+  .contact-photo img { width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,.7)); }
+  .contact-photo .blob { position: absolute; inset: 18% 6% 0; background: var(--red); border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%; z-index: -1; filter: blur(.5px); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
+  .c-pill { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 12px 14px; border-radius: 999px; border: 2px solid var(--red); text-decoration: none; font-weight: 500; font-size: clamp(14px, 1.3vw, 17px); background: rgba(0,0,0,.4); transition: background .25s, transform .25s; }
+  .c-pill:hover { background: var(--red); transform: translateY(-3px); }
+  .c-pill i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--red); font-style: normal; }
+  .c-pill:hover i { background: #fff; color: var(--red); }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  footer a { text-decoration: none; } footer a:hover { color: var(--red); }
+  footer nav { display: flex; gap: 22px; }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox { position: fixed; inset: 0; z-index: 100; display: none; background: rgba(0,0,0,.92); backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 60px 70px; }
+  .lightbox.open { display: flex; animation: fade .3s ease; }
+  @keyframes fade { from { opacity: 0; } }
+  .lb-media { max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lb-media video, .lb-media img { max-width: min(1100px, 100%); max-height: calc(100vh - 170px); border-radius: 16px; background: #000; }
+  .lb-caption { text-align: center; }
+  .lb-caption strong { font-family: "Anton", sans-serif; font-weight: 400; font-size: 22px; text-transform: uppercase; }
+  .lb-caption small { display: block; color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+  .lb-btn { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid var(--line); display: grid; place-items: center; transition: background .2s; }
+  .lb-btn:hover { background: var(--red); border-color: var(--red); }
+  .lb-close { top: 18px; right: 18px; } .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); } .lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .who-grid, .contact-grid, .skills-wrap { grid-template-columns: 1fr; }
+    .project-grid, .project.flip .project-grid { grid-template-columns: 1fr; }
+    .project.flip .p-info { order: 0; }
+    .contact-photo { width: min(80%, 340px); }
+  }
+  @media (max-width: 700px) {
+    .cover { height: auto; min-height: 0; aspect-ratio: 3 / 4; }
+    .cover .t { font-size: 17vw; }
+    .cover .year, .cover .tag { top: calc(54% - 8.5vw - 2.6em); }
+    .cover .name, .cover .role { top: calc(54% + 8.5vw + .6em); }
+    .cover .photo { height: 88%; }
+    .tiles { gap: 8px; } .tile { border-radius: 10px; }
+    .nav a { padding: 8px 10px; font-size: 12px; }
+    .lightbox { padding: 60px 12px; } .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; }
+    .divider .stick { right: 6%; bottom: 10%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+  <!-- crinkled-plastic distortion used by the divider sheen -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="crinkle"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="60"/></filter>
+    <!-- Stars stay inside their viewBox (with a margin) so nothing is clipped while they rotate and scale -->
+    <symbol id="burst" viewBox="0 0 100 100" overflow="visible"><path fill="currentColor" d="M50.0 3.0L58.0 30.6L83.2 16.8L69.4 42.0L97.0 50.0L69.4 58.0L83.2 83.2L58.0 69.4L50.0 97.0L42.0 69.4L16.8 83.2L30.6 58.0L3.0 50.0L30.6 42.0L16.8 16.8L42.0 30.6Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24" overflow="visible"><path fill="currentColor" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></symbol>
+  </svg>
+
+  <nav class="nav" id="nav" aria-label="Main">
+    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+    <a href="#top">Home</a>
+    <a href="#who">About</a>
+    <a href="#motion">Videos</a>
+    <a href="#social">Design</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+  <!-- 1. Cover -->
+  <header class="cover" id="top">
+    <div class="t t-back" aria-hidden="true">PORTFOLIO</div>
+    <img class="photo" src="assets/portrait.png" alt="Abdullah Babar">
+    <h1 class="t t-front">PORTFOLIO</h1>
+    <span class="meta year">2026</span>
+    <span class="meta tag">Ideas that move.</span>
+    <span class="meta name">Abdullah Babar</span>
+    <span class="meta role">Animator &amp; Graphic Designer</span>
+    <div class="fade"></div>
+  </header>
+
+  <!-- 2. Who -->
+  <section class="slide who" id="who">
+    <div class="wrap who-grid">
+      <div class="who-photo reveal">
+        <svg class="ring" viewBox="0 0 400 100" fill="none" aria-hidden="true"><ellipse cx="200" cy="50" rx="190" ry="34" stroke="#e8233f" stroke-width="4" stroke-dasharray="900 200" transform="rotate(-8 200 50)"/></svg>
+        <img src="assets/about.jpg" alt="Abdullah Babar">
+        <svg class="spark s1" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="spark s2" aria-hidden="true"><use href="#spark"/></svg>
+      </div>
+      <div class="reveal">
+        <h2 class="hey">Hey, I’m Abdullah</h2>
+        <p>I can’t watch a frame without wondering how to make it move. Animation and design aren’t just what I do, they’re how I see things: every cut, colour and transition is a chance to tell the story better.</p>
+        <p>I work across brand shoots, 2D animation, AI-generated films and social design, taking an idea from brief to final frame. In the end I just want people to stop scrolling, feel something, and remember the brand.</p>
+        <p class="big">Who is Abdullah</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Brands -->
+  <section class="slide" id="brands" style="padding-top:0">
+    <div class="wrap">
+      <div class="brands-head reveal">
+        <div>
+          <p class="big">Brands I’ve worked with</p>
+          <p class="kicker">A selection of brands I designed and animated for</p>
+        </div>
+        <span class="count-note" id="brandCount"></span>
+      </div>
+      <div class="brand-grid" id="brandGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Skills & tools -->
+  <section class="slide" style="padding-top:0">
+    <div class="wrap skills-wrap reveal">
+      <span class="sticker-title">Skills &amp; Tools</span>
+      <div class="tools">
+        <span class="tool"><b>Ae</b>After Effects</span>
+        <span class="tool"><b>Pr</b>Premiere Pro</span>
+        <span class="tool"><b>Ps</b>Photoshop</span>
+        <span class="tool"><b>Ai</b>Illustrator</span>
+        <span class="tool alt"><b>✦</b>AI Video Tools</span>
+        <span class="tool alt"><b>✎</b>2D Animation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Motion divider + video projects -->
+  <section class="divider" id="motion">
+    <svg class="burst b1" aria-hidden="true"><use href="#burst"/></svg>
+    <svg class="burst b2" aria-hidden="true"><use href="#spark"/></svg>
+    <p class="word">Motion</p>
+    <p class="stick">Edits, animation &amp;<br><u>films that move.</u></p>
+    <svg class="scribble" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 40c20-30 40 20 62-6s30-14 44-2"/><path d="M98 22l12 10-14 6"/></svg>
+  </section>
+  <div id="videoProjects"></div>
+
+  <!-- 6. Social media divider + design projects -->
+  <section class="divider" id="social">
+    <svg class="burst b1" aria-hidden="true"><use href="#burst"/></svg>
+    <svg class="burst b2" aria-hidden="true"><use href="#spark"/></svg>
+    <p class="word">Social<br>Media</p>
+    <p class="stick">Turning brands into<br><u>scroll-stopping content.</u></p>
+    <svg class="scribble" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 40c20-30 40 20 62-6s30-14 44-2"/><path d="M98 22l12 10-14 6"/></svg>
+  </section>
+  <div id="designProjects"></div>
+
+  <!-- 7. Contact -->
+  <section class="slide contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="kicker"><svg width="22" height="22" aria-hidden="true"><use href="#spark"/></svg>Got an idea?</p>
+        <h2>Let’s create<br>something<br><span class="pill">cool.</span></h2>
+        <div class="contact-links">
+          <a class="c-pill" href="mailto:abdullahxhan3004@gmail.com"><i>✉</i>abdullahxhan3004@gmail.com</a>
+          <a class="c-pill" href="https://wa.me/923342657134" target="_blank" rel="noopener"><i>☏</i>+92 334 2657134</a>
+        </div>
+      </div>
+      <div class="contact-photo reveal">
+        <div class="blob"></div>
+        <img src="assets/portrait.png" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Abdullah Babar</span>
+      <nav><a href="https://wa.me/923342657134" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:abdullahxhan3004@gmail.com">Email</a><a href="#top">Back to top ↑</a></nav>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">←</button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">→</button>
+  </div>
+
+<script src="assets/design/designs.js"></script>
+<script>
+/* ============ Data ============ */
+const W = "assets/work/";
+const VIDEO_GROUPS = [
+  { name: "Brand Shoots & Films", desc: "On-set brand shoots and films, directed, filmed and cut for launch day: from fashion and food to real estate.",
+    items: [["flcr-03","FLCR: Shoot Reel 03"],["frochi-shoot-01","Frochi: Shoot Reel 01"],["mirha","Mirha Homes: Brand Video"],["bfly-shoot-08","Butterfly: March Shoot 08"],["newbury","Newbury: Director Video"],["flcr-07","FLCR: Shoot Reel 07"],["frochi-shoot-03","Frochi: Shoot Reel 03"],["bfly-shoot-09","Butterfly: March Shoot 09"]] },
+  { name: "2D Animation", desc: "Explainers, app walkthroughs and kinetic type that make an idea easy to follow and hard to forget.",
+    items: [["anim-04","Animated Post 04"],["snapchat","Snapchat: Explainer"],["tcomp","TCOMP: Promotion Reel"],["appmysite","AppMySite: Product Animation"],["anim-05","Animated Post 05"],["reel-08","Animated Reel 08"]] },
+  { name: "AI Video", desc: "AI presenters, property teasers and generated worlds, crafted so they feel anything but generic.",
+    items: [["regent-intro","Regent Developments: AI Model Intro"],["waterside","241 Waterside: Teaser"],["regent-02","Regent Developments: AI Film 02"],["ssl-01","SSL: Research Video 01"],["ai-reel-4","AI Reel 04"],["ai-post-4","AI Animation Post 04"]] },
+  { name: "Product & Social", desc: "3D product loops, campaign reels and hook-first content built for the first second of the feed.",
+    items: [["bfly-campaign","Butterfly: Campaign Reel"],["frochi-straw","Frochi: 3D Strawberry"],["frochi-choc","Frochi: 3D Chocolate"],["bfly-14","Butterfly: Reel 14"],["frochi-gut","Frochi: Gut Health Reel"],["bfly-01","Butterfly: Reel 01"]] },
+];
+const DESIGN_DESC = {
+  "axon": "Campaign statics, carousels and seasonal posts for Axon, built on a calm navy palette with bold, simple messaging.",
+  "butterfly": "A playful, soft-toned social feed for Butterfly, mixing product hero shots with lifestyle moments and seasonal campaigns.",
+  "desi-downtown": "Appetite-first food posts for Desi Downtown: rich colour, punchy headlines and menus that make you hungry.",
+  "frochi": "Bright flavour drops and launch posts for Frochi, where every frozen-yogurt flavour gets its own colour and mood.",
+  "real-estate": "Launch posts, grids and carousels for real-estate developments, balancing premium renders with clear selling points.",
+  "proposal-design-brand-overview": "Digital poster and screen-ad mockups presenting brand campaigns the way they appear out in the real world.",
+};
+const CLIENTS = ["FLCR","Butterfly","Frochi","Mirha Homes","Newbury","Regent","241 Waterside","Axon","Desi Downtown","TCOMP","Snapchat","AppMySite","SSL"];
+const isTouch = matchMedia('(hover: none)').matches;
+const playIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+const viewIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+/* ============ Lightbox ============ */
+const lb = document.getElementById('lightbox'), lbMedia = document.getElementById('lbMedia');
+let lbList = [], lbIndex = 0;
+function showLightbox(list, index) {
+  lbList = list; lbIndex = index;
+  const it = list[index];
+  lbMedia.innerHTML = (it.img ? `<img src="${it.img}" alt="${it.title}">`
+    : `<video src="${it.video}" poster="${it.poster}" controls autoplay playsinline></video>`)
+    + `<div class="lb-caption"><strong>${it.title}</strong><small>${it.sub}</small></div>`;
+  lb.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function closeLightbox() { lb.classList.remove('open'); lbMedia.innerHTML = ''; document.body.style.overflow = ''; }
+const step = d => showLightbox(lbList, (lbIndex + d + lbList.length) % lbList.length);
+document.getElementById('lbClose').onclick = closeLightbox;
+document.getElementById('lbPrev').onclick = () => step(-1);
+document.getElementById('lbNext').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1);
+});
+
+/* ============ Project blocks ============ */
+function projectBlock({ label, title, desc, num, tiles, total, onOpen, flip }) {
+  const sec = document.createElement('section');
+  sec.className = 'project' + (flip ? ' flip' : '');
+  sec.innerHTML = `
+    <div class="wrap project-grid">
+      <div class="p-info reveal">
+        <span class="label">${label}</span>
+        <h3>${title}</h3>
+        <p>${desc}</p>
+        <div class="num"><span>${num}</span>${total > tiles.length ? `<button class="view-all">View all ${total} ${viewIcon.replace('#fff','currentColor')}</button>` : ''}</div>
+      </div>
+      <div class="tiles reveal">${tiles.map((t, i) => `
+        <button class="tile" data-i="${i}" aria-label="Open ${t.title}">
+          <img src="${t.thumb}" alt="" loading="lazy">
+          ${t.prev ? `<video muted loop playsinline preload="none" data-src="${t.prev}"></video>` : ''}
+          <span class="play">${t.prev ? playIcon : viewIcon}</span>
+        </button>`).join('')}
+      </div>
+    </div>`;
+  sec.querySelectorAll('.tile').forEach(tile => {
+    const v = tile.querySelector('video');
+    if (v && !isTouch) {
+      tile.addEventListener('mouseenter', () => { if (!v.src) v.src = v.dataset.src; v.play().then(() => tile.classList.add('playing')).catch(() => {}); });
+      tile.addEventListener('mouseleave', () => { v.pause(); tile.classList.remove('playing'); });
+    }
+    tile.addEventListener('click', () => onOpen(+tile.dataset.i));
+  });
+  const all = sec.querySelector('.view-all');
+  if (all) all.addEventListener('click', () => onOpen(0));
+  return sec;
+}
+
+const vWrap = document.getElementById('videoProjects');
+VIDEO_GROUPS.forEach((g, gi) => {
+  const list = g.items.map(([id, title]) => ({ video: W + id + '.mp4', poster: W + id + '.jpg', title, sub: g.name }));
+  vWrap.appendChild(projectBlock({
+    label: 'Video Project', title: g.name, desc: g.desc, num: `Project 0${gi + 1}`, flip: gi % 2 === 1, total: list.length,
+    tiles: g.items.slice(0, 6).map(([id, title]) => ({ thumb: W + id + '.jpg', prev: W + id + '-prev.mp4', title })),
+    onOpen: i => showLightbox(list, i),
+  }));
+});
+
+const dWrap = document.getElementById('designProjects');
+(window.DESIGNS || []).forEach((b, bi) => {
+  const list = b.items.map(x => ({ img: `assets/design/${b.slug}/${x.f}-full.jpg`, title: b.name, sub: 'Social Media Design' }));
+  dWrap.appendChild(projectBlock({
+    label: 'Social Media Project', title: b.name, desc: DESIGN_DESC[b.slug] || '', num: `Brand 0${bi + 1}`, flip: bi % 2 === 1, total: list.length,
+    tiles: b.items.slice(0, 6).map(x => ({ thumb: `assets/design/${b.slug}/${x.f}.jpg`, title: b.name })),
+    onOpen: i => showLightbox(list, i),
+  }));
+});
+
+/* ============ Brands, nav, misc ============ */
+document.getElementById('brandGrid').innerHTML = CLIENTS.map(c => `<div class="brand-tile reveal">${c}</div>`).join('');
+document.getElementById('brandCount').textContent = `${String(CLIENTS.length).padStart(2, '0')} Featured Clients`;
+document.getElementById('year').textContent = new Date().getFullYear();
+(() => {
+  const nav = document.getElementById('nav');
+  const pill = document.getElementById('navPill');
+  const links = [...nav.querySelectorAll('a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
+  let current = -1;
+  function movePill(i) {
+    const a = links[i];
+    pill.style.left = a.offsetLeft + 'px';
+    pill.style.width = a.offsetWidth + 'px';
+  }
+  function update() {
+    nav.classList.toggle('show', scrollY > innerHeight * 0.6);
+    // the active section is the last one whose top has passed 40% of the screen; at the very bottom, Contact
+    const line = scrollY + innerHeight * 0.4;
+    let i = 0;
+    targets.forEach((t, k) => { if (t && t.getBoundingClientRect().top + scrollY <= line) i = k; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = targets.length - 1;
+    if (i !== current) {
+      current = i;
+      links.forEach((a, k) => a.classList.toggle('active', k === i));
+      movePill(i);
+    }
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', () => { current = -1; update(); });
+  document.fonts.ready.then(() => { current = -1; update(); });
+  update();
+})();
+
+/* ============ Reveal on scroll ============ */
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => { if (el.classList.contains('brand-tile')) el.style.transitionDelay = (i % 6) * 50 + 'ms'; io.observe(el); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Not used by the live page
+assets/reels/
+assets/portrait-source.jpg
+index.v1-ring.html
+claude/
+# Local editor / preview settings
+.claude/
